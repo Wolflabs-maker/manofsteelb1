@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOLFLIX | Superman: Reporting Verbs (B1 Edition)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --wolf-bg: #050505;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --subject-cyan: #06b6d4;
+            --verb-green: #10b981;
+            --object-gold: #fcd34d;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--wolf-bg);
+            color: #ffffff;
+            margin: 0;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top, #1a1a1a 0%, #050505 100%);
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #141414; }
+        ::-webkit-scrollbar-thumb { background: var(--netflix-red); border-radius: 10px; }
+
+        /* Animações */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.5s ease-out forwards; }
+
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass:hover { border-color: var(--netflix-red); background: rgba(255, 255, 255, 0.05); }
+
+        #progress-bar {
+            height: 4px;
+            background: var(--netflix-red);
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 15px var(--netflix-red);
+        }
+
+        .btn-netflix {
+            background-color: var(--netflix-red);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-netflix:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(229, 9, 20, 0.4); }
+
+        .syntax-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .syntax-pill:hover { background: var(--netflix-red); border-color: white; transform: scale(1.05); }
+
+        /* Interface Mobile de Simulação */
+        .phone-ui {
+            width: 280px;
+            height: 520px;
+            border: 10px solid #222;
+            border-radius: 35px;
+            background: #000;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+    <div class="fixed top-0 left-0 w-full z-[100] h-1 bg-[#222]">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- NAVEGAÇÃO ESTILO NETFLIX -->
+    <nav class="p-6 flex justify-between items-center fixed w-full z-50 bg-gradient-to-b from-black via-black/80 to-transparent">
+        <div class="flex items-center space-x-4">
+            <span class="text-4xl font-black text-[#E50914] tracking-tighter cursor-pointer">WOLFLIX</span>
+            <div class="hidden md:flex space-x-4 mono text-[10px] items-center">
+                <span class="bg-white/10 px-2 py-0.5 rounded tracking-widest uppercase">Protocolo: Man of Steel</span>
+                <span class="text-gray-500">|</span>
+                <span class="text-red-500 font-bold">TREINAMENTO B1 AO VIVO</span>
+            </div>
+        </div>
+        <div class="flex space-x-6 items-center">
+            <div class="text-right hidden sm:block">
+                <p class="mono text-[10px] text-gray-500 uppercase">Pontuação Atual</p>
+                <p id="score-display" class="font-bold text-xl text-white">0000</p>
+            </div>
+            <div class="w-10 h-10 rounded shadow-lg border border-white/10 overflow-hidden">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Superman" alt="Avatar">
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <main id="dashboard" class="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <header class="mb-16 animate-fade">
+            <div class="flex items-center space-x-2 mb-4">
+                <span class="w-8 h-1 bg-red-600"></span>
+                <p class="mono text-red-500 font-bold tracking-[0.3em]">SÉRIE ORIGINAL WOLF LABS</p>
+            </div>
+            <h1 class="text-7xl md:text-8xl font-black mb-6 uppercase tracking-tighter leading-none">REPORTING <br><span class="text-transparent" style="-webkit-text-stroke: 1px white;">THE HERO</span></h1>
+            <p class="text-gray-400 max-w-2xl text-xl leading-relaxed">
+                Analise a jornada de Clark Kent. Domine os <span class="text-white font-bold italic">Reporting Verbs</span> para recontar histórias, relatar entrevistas e compartilhar segredos.
+            </p>
+        </header>
+
+        <h2 class="mono text-sm text-gray-500 mb-6 tracking-widest uppercase">Selecione um Episódio (Nível B1)</h2>
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Cards de Módulo -->
+            <div onclick="startModule(0)" class="glass p-6 rounded relative group cursor-pointer overflow-hidden h-64 flex flex-col justify-end">
+                <div class="absolute top-4 right-4 mono text-[10px] opacity-30">EP. 01</div>
+                <i class="fa-solid fa-radar text-4xl text-cyan-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-lg font-black uppercase mb-1">Visual Radar</h3>
+                <p class="text-xs text-gray-500">O que eles disseram? Identifique o relato.</p>
+                <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-cyan-400 transition-all"></div>
+            </div>
+
+            <div onclick="startModule(1)" class="glass p-6 rounded relative group cursor-pointer overflow-hidden h-64 flex flex-col justify-end">
+                <div class="absolute top-4 right-4 mono text-[10px] opacity-30">EP. 02</div>
+                <i class="fa-solid fa-microchip text-4xl text-emerald-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-lg font-black uppercase mb-1">Syntax Builder</h3>
+                <p class="text-xs text-gray-500">Construa sentenças relatadas.</p>
+                <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-emerald-400 transition-all"></div>
+            </div>
+
+            <div onclick="startModule(2)" class="glass p-6 rounded relative group cursor-pointer overflow-hidden h-64 flex flex-col justify-end">
+                <div class="absolute top-4 right-4 mono text-[10px] opacity-30">EP. 03</div>
+                <i class="fa-solid fa-shield-virus text-4xl text-rose-500 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-lg font-black uppercase mb-1">Bug Detector</h3>
+                <p class="text-xs text-gray-500">Corrija erros comuns de relato.</p>
+                <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-rose-500 transition-all"></div>
+            </div>
+
+            <div onclick="startModule(3)" class="glass p-6 rounded relative group cursor-pointer overflow-hidden h-64 flex flex-col justify-end">
+                <div class="absolute top-4 right-4 mono text-[10px] opacity-30">EP. 04</div>
+                <i class="fa-solid fa-satellite-dish text-4xl text-purple-400 mb-4 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-lg font-black uppercase mb-1">Simulations</h3>
+                <p class="text-xs text-gray-500">Relate as chamadas em tempo real.</p>
+                <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-purple-400 transition-all"></div>
+            </div>
+
+            <div onclick="startModule(4)" class="glass p-6 rounded relative group cursor-pointer overflow-hidden h-64 flex flex-col justify-end">
+                <div class="absolute top-4 right-4 mono text-[10px] opacity-30">EP. 05</div>
+                <i class="fa-solid fa-bolt text-yellow-400 text-4xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <h3 class="text-lg font-black uppercase mb-1">Speaking Arena</h3>
+                <p class="text-xs text-gray-500">Desafios pessoais de produção oral.</p>
+                <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full bg-yellow-400 transition-all"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- EXERCISE OVERLAY -->
+    <div id="exercise-overlay" class="fixed inset-0 z-[60] hidden bg-[#050505] flex flex-col items-center justify-center p-6">
+        <div class="w-full flex justify-between items-center max-w-6xl absolute top-8 px-6">
+            <div class="flex items-center space-x-3">
+                <span class="w-3 h-3 bg-red-600 rounded-full animate-pulse"></span>
+                <span id="module-title-ui" class="mono text-sm tracking-widest text-gray-400 uppercase">CARREGANDO PROTOCOLO B1...</span>
+            </div>
+            <button onclick="exitModule()" class="text-white/30 hover:text-white transition-all text-3xl">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+        </div>
+
+        <div id="exercise-content" class="w-full max-w-4xl animate-fade mt-10">
+            <!-- Conteúdo Dinâmico -->
+        </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedback-modal" class="fixed inset-0 z-[70] hidden bg-black/95 flex items-center justify-center p-4">
+        <div class="glass p-12 rounded-3xl max-w-lg w-full text-center slide-up border-white/20">
+            <div id="feedback-icon" class="text-7xl mb-6"></div>
+            <h2 id="feedback-title" class="text-4xl font-black mb-4 uppercase tracking-tighter"></h2>
+            <div id="feedback-msg" class="text-gray-400 mb-8 text-lg leading-relaxed bg-white/5 p-4 rounded-xl italic"></div>
+            <button onclick="nextQuestion()" class="btn-netflix w-full py-5 rounded-xl text-lg tracking-widest uppercase">Próxima Tarefa</button>
+        </div>
+    </div>
+
+    <!-- MISSION COMPLETE -->
+    <div id="summary-modal" class="fixed inset-0 z-[80] hidden bg-black flex items-center justify-center p-4">
+        <div class="w-full max-w-3xl text-center">
+            <i class="fa-solid fa-flag-checkered text-red-600 text-8xl mb-6 drop-shadow-[0_0_30px_rgba(229,9,20,0.5)]"></i>
+            <h1 class="text-white font-black text-7xl mb-2 tracking-tighter uppercase">Missão Cumprida</h1>
+            <p class="mono text-red-500 mb-12 tracking-widest uppercase">Nível: Especialista em Relatos B1</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="glass p-6 rounded-2xl">
+                    <p class="mono text-[10px] text-gray-500 mb-1 uppercase">Precisão</p>
+                    <p id="summary-accuracy" class="text-5xl font-black text-white">0%</p>
+                </div>
+                <div class="glass p-6 rounded-2xl">
+                    <p class="mono text-[10px] text-gray-500 mb-1 uppercase">Arquivos Enviados</p>
+                    <p id="summary-total" class="text-5xl font-black text-white">0/25</p>
+                </div>
+                <div class="glass p-6 rounded-2xl border-emerald-500/30">
+                    <p class="mono text-[10px] text-gray-500 mb-1 uppercase">XP Total</p>
+                    <p id="summary-xp" class="text-5xl font-black text-emerald-500">0</p>
+                </div>
+            </div>
+            <button onclick="location.reload()" class="btn-netflix px-16 py-5 rounded-full text-xl shadow-2xl">Reiniciar Treinamento</button>
+        </div>
+    </div>
+
+    <script>
+        // --- BASE DE DADOS: 25 EXERCÍCIOS B1 ---
+        const exercises = [
+            // 1. VISUAL RADAR
+            {
+                type: 'radar',
+                title: 'Episode 01: Visual Radar',
+                questions: [
+                    { icon: 'fa-microphone', scenario: 'Lois: "Where are you from, Clark?"', prompt: 'Report the question:', options: ['She asked where he was from.', 'She asked where are you from.', 'She told where he was from.'], correct: 0, tip: 'B1 Rule: In reported questions, the verb "is/are" moves after the subject and changes to "was/were".' },
+                    { icon: 'fa-user-nurse', scenario: 'Martha: "Don\'t show them your powers, Clark."', prompt: 'Report the advice:', options: ['She said Clark to not show them.', 'She told Clark not to show them.', 'She asked if Clark shows them.'], correct: 1, tip: 'B1 Rule: Use "tell + person + not to + verb" for negative commands/advice.' },
+                    { icon: 'fa-newspaper', scenario: 'Perry: "I need that story tomorrow!"', prompt: 'Report Perry\'s words:', options: ['He said he needed that story.', 'He told that he needed that story.', 'He asked if he needs that story.'], correct: 0, tip: 'B1 Rule: Use "say" when you don\'t mention the listener. Use "tell" when you do.' },
+                    { icon: 'fa-shield-halved', scenario: 'The General: "I can\'t trust an alien."', prompt: 'Report the statement:', options: ['He said he can\'t trust an alien.', 'He said he couldn\'t trust an alien.', 'He asked to trust an alien.'], correct: 1, tip: 'B1 Rule: "Can" changes to "could" in the past.' },
+                    { icon: 'fa-hand-holding-heart', scenario: 'Jonathan: "You are my son."', prompt: 'Report the discovery:', options: ['He told Clark that he was his son.', 'He said Clark that he was his son.', 'He asked Clark if he is his son.'], correct: 0, tip: 'B1 Rule: Use "tell" + person (Clark).' }
+                ]
+            },
+            // 2. SYNTAX BUILDER
+            {
+                type: 'syntax',
+                title: 'Episode 02: Syntax Builder',
+                questions: [
+                    { target: "Lois said that she loved the truth.", words: ["Lois", "said", "that", "she", "loved", "the", "truth."], tip: '"Say" + "that" clause is the most common B1 pattern.' },
+                    { target: "Clark told her that he was an alien.", words: ["Clark", "told", "her", "that", "he", "was", "an", "alien."], tip: 'Subject + told + person + that...' },
+                    { target: "The General asked if he could help.", words: ["The", "General", "asked", "if", "he", "could", "help."], tip: 'Use "if" for Yes/No questions.' },
+                    { target: "Martha explained why she was worried.", words: ["Martha", "explained", "why", "she", "was", "worried."], tip: 'Reporting verbs + question words (why/where/how).' },
+                    { target: "They asked Clark where his ship was.", words: ["They", "asked", "Clark", "where", "his", "ship", "was."], tip: 'Remember: Subject (ship) + Verb (was) in indirect questions.' }
+                ]
+            },
+            // 3. BUG DETECTOR
+            {
+                type: 'bug',
+                title: 'Episode 03: Bug Detector',
+                questions: [
+                    { sentence: ["He", "said", "me", "that", "he", "was", "happy."], bugIndex: 2, explanation: 'We don\'t use "me" after "said". Use "told me" or "said that".' },
+                    { sentence: ["She", "asked", "him", "where", "did", "he", "live."], bugIndex: 4, explanation: 'In indirect questions, we don\'t use "do/does/did". It should be: "where he lived".' },
+                    { sentence: ["They", "told", "that", "they", "were", "ready."], bugIndex: 1, explanation: 'You must mention a person after "told". Use "said that" or "told us that".' },
+                    { sentence: ["Lois", "asked", "if", "is", "he", "okay."], bugIndex: 3, explanation: 'In indirect questions, the verb goes after the subject: "if he was okay".' },
+                    { sentence: ["He", "mentioned", "he", "will", "come", "back."], bugIndex: 3, explanation: 'In reporting, "will" usually changes to "would".' }
+                ]
+            },
+            // 4. SIMULATIONS
+            {
+                type: 'sim',
+                title: 'Episode 04: Simulations',
+                questions: [
+                    { context: 'POLICE RADIO', direct: '"I am following the suspect."', starter: 'The officer said that he...', completion: 'was following the suspect.' },
+                    { context: 'CLARK\'S PHONE', direct: '"Can you help me, Lois?"', starter: 'Clark asked Lois if she...', completion: 'could help him.' },
+                    { context: 'ZOD\'S MESSAGE', direct: '"I want the alien now."', starter: 'General Zod said that he...', completion: 'wanted the alien then.' },
+                    { context: 'NEWS REPORT', direct: '"The ship is in the Arctic."', starter: 'The reporter mentioned that the ship...', completion: 'was in the Arctic.' },
+                    { context: 'MOM\'S WARNING', direct: '"Do not talk to strangers."', starter: 'His mother told him...', completion: 'not to talk to strangers.' }
+                ]
+            },
+            // 5. SPEAKING ARENA (QUESTÕES PESSOAIS)
+            {
+                type: 'arena',
+                title: 'Episode 05: Speaking Arena',
+                questions: [
+                    { 
+                        topic: 'Secret Identity', 
+                        prompt: 'If you had a secret power, who would you tell first?', 
+                        hint: 'Use "CONFESSED".', 
+                        starter: 'If I had a power, I think I would have confessed to my...' 
+                    },
+                    { 
+                        topic: 'Heroic Choice', 
+                        prompt: 'Imagine you are a hero. What is the first thing you would promise to do?', 
+                        hint: 'Use "PROMISED".', 
+                        starter: 'As a hero, I would have promised that I would...' 
+                    },
+                    { 
+                        topic: 'Being Different', 
+                        prompt: 'Have you ever felt like an "alien" in a new place? Relate your feeling.', 
+                        hint: 'Use "ADMITTED".', 
+                        starter: 'One time, I admitted to myself that I felt...' 
+                    },
+                    { 
+                        topic: 'Revealing Secrets', 
+                        prompt: 'If a friend asked for your secret, would you tell them?', 
+                        hint: 'Use "DECIDED".', 
+                        starter: 'If my friend asked me, I would have decided that I...' 
+                    },
+                    { 
+                        topic: 'Giving Advice', 
+                        prompt: 'What advice would you give to Clark about his secret?', 
+                        hint: 'Use "ADVISED".', 
+                        starter: 'I would have advised Clark that he should...' 
+                    }
+                ]
+            }
+        ];
+
+        // --- APP ENGINE ---
+        let currentMod = 0;
+        let currentQue = 0;
+        let xp = 0;
+        let userTokens = [];
+        let globalStats = { ok: 0, total: 0 };
+
+        function startModule(i) {
+            currentMod = i;
+            currentQue = 0;
+            document.getElementById('module-title-ui').innerText = exercises[i].title;
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('exercise-overlay').classList.remove('hidden');
+            render();
+        }
+
+        function exitModule() {
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('exercise-overlay').classList.add('hidden');
+        }
+
+        function render() {
+            const mod = exercises[currentMod];
+            const q = mod.questions[currentQue];
+            const zone = document.getElementById('exercise-content');
+            
+            const total = 25;
+            const progress = ((currentMod * 5) + currentQue) / total * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            let ui = `<div class="animate-fade">`;
+
+            if (mod.type === 'radar') {
+                ui += `
+                    <div class="text-center mb-10">
+                        <i class="fa-solid ${q.icon} text-7xl text-cyan-400 mb-6 block"></i>
+                        <h2 class="text-3xl font-black mb-2 uppercase">${q.scenario}</h2>
+                        <p class="text-gray-500 mono tracking-widest uppercase text-sm">${q.prompt}</p>
+                    </div>
+                    <div class="grid gap-4 max-w-2xl mx-auto">
+                        ${q.options.map((opt, i) => `
+                            <button onclick="checkRadar(${i})" class="glass p-6 rounded-xl text-left hover:bg-white/10 flex justify-between items-center group">
+                                <span>${opt}</span>
+                                <i class="fa-solid fa-chevron-right text-red-600 opacity-0 group-hover:opacity-100 transition-all"></i>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (mod.type === 'syntax') {
+                userTokens = [];
+                const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+                ui += `
+                    <div class="text-center mb-10">
+                        <p class="mono text-emerald-400 mb-8 uppercase tracking-widest">Monte o Relato:</p>
+                        <div id="build-zone" class="min-h-[100px] p-8 border-2 border-dashed border-emerald-500/20 rounded-3xl mb-10 flex flex-wrap gap-3 justify-center items-center bg-emerald-500/5">
+                            <span class="text-gray-600 italic">Clique nas palavras abaixo...</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 justify-center">
+                            ${shuffled.map(w => `
+                                <button onclick="addToken(this, '${w}')" class="syntax-pill font-bold">${w}</button>
+                            `).join('')}
+                        </div>
+                        <div class="mt-12 flex justify-center space-x-4">
+                            <button onclick="checkSyntax()" class="btn-netflix px-12 py-4 rounded-xl">Verificar</button>
+                            <button onclick="render()" class="px-8 py-4 glass rounded-xl text-gray-400">Resetar</button>
+                        </div>
+                    </div>
+                `;
+            } else if (mod.type === 'bug') {
+                ui += `
+                    <div class="text-center">
+                        <p class="mono text-rose-500 mb-12 uppercase tracking-widest">Encontre o Erro Gramatical:</p>
+                        <div class="flex flex-wrap gap-x-6 gap-y-8 justify-center items-center">
+                            ${q.sentence.map((word, i) => `
+                                <span onclick="checkBug(${i})" class="text-4xl md:text-5xl font-black cursor-pointer hover:text-red-600 transition-all">${word}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (mod.type === 'sim') {
+                ui += `
+                    <div class="flex flex-col md:flex-row gap-16 items-center justify-center">
+                        <div class="phone-ui overflow-hidden animate-fade">
+                            <div class="bg-gradient-to-b from-gray-900 to-black h-full p-6 text-center">
+                                <div class="mt-10 mb-8 w-20 h-20 bg-red-600 rounded-full mx-auto flex items-center justify-center shadow-2xl">
+                                    <i class="fa-solid fa-headset text-3xl"></i>
+                                </div>
+                                <h3 class="mono text-[10px] text-gray-500 mb-1">CHAMADA RECEBIDA</h3>
+                                <p class="text-xl font-bold mb-6">${q.context}</p>
+                                <div class="bg-white/5 p-4 rounded-lg text-xs italic text-left mb-6 border-l-2 border-red-600">
+                                    ${q.direct}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="max-w-md">
+                            <h2 class="text-3xl font-black mb-6 uppercase">Relate para a HQ:</h2>
+                            <div class="p-8 glass rounded-2xl border-l-4 border-emerald-500 mb-8 bg-emerald-500/5">
+                                <p class="text-xl leading-relaxed">${q.starter} <span class="text-emerald-500 font-bold">...</span></p>
+                            </div>
+                            <button onclick="showSim('${q.completion}')" class="btn-netflix w-full py-5 rounded-2xl text-lg uppercase tracking-widest">Falar e Enviar</button>
+                        </div>
+                    </div>
+                `;
+            } else if (mod.type === 'arena') {
+                ui += `
+                    <div class="text-center max-w-2xl mx-auto">
+                        <div class="glass p-12 rounded-[2rem] border-white/10 mb-10 group">
+                            <i class="fa-solid fa-microphone-lines text-6xl text-red-600 mb-8"></i>
+                            <h2 class="text-5xl font-black mb-2 uppercase tracking-tighter">${q.topic}</h2>
+                            <p class="text-gray-400 text-lg mb-8">${q.prompt}</p>
+                            <div class="inline-block mono text-[10px] border border-red-900 text-red-500 px-4 py-1 rounded-full mb-10 uppercase tracking-widest bg-red-950/20">
+                                Palavra-Chave: ${q.hint}
+                            </div>
+                            <div id="speak-box" class="hidden animate-fade p-8 bg-white/5 rounded-2xl border-l-4 border-red-600 text-left">
+                                <p class="text-2xl italic">"${q.starter}"</p>
+                                <p class="mt-4 text-xs mono text-gray-500 uppercase">[ COMPLETE ORALMENTE ]</p>
+                            </div>
+                        </div>
+                        <button id="speak-unlock" onclick="unlockSpeak()" class="btn-netflix px-12 py-5 rounded-full text-lg uppercase">Liberar Starter</button>
+                        <button id="speak-next" onclick="nextQuestion()" class="hidden btn-netflix px-12 py-5 rounded-full text-lg uppercase">Concluir</button>
+                    </div>
+                `;
+            }
+
+            ui += `</div>`;
+            zone.innerHTML = ui;
+        }
+
+        function checkRadar(i) {
+            const q = exercises[currentMod].questions[currentQue];
+            const isOk = (i === q.correct);
+            feedback(isOk, isOk ? "Relato Correto" : "Erro Detectado", q.tip);
+        }
+
+        function addToken(btn, word) {
+            if (userTokens.length === 0) document.getElementById('build-zone').innerHTML = '';
+            userTokens.push(word);
+            const token = document.createElement('span');
+            token.className = 'syntax-pill bg-white/10 text-emerald-400 animate-fade';
+            token.innerText = word;
+            document.getElementById('build-zone').appendChild(token);
+            btn.style.display = 'none';
+        }
+
+        function checkSyntax() {
+            const q = exercises[currentMod].questions[currentQue];
+            const isOk = (userTokens.join(' ') === q.target);
+            feedback(isOk, isOk ? "Relato Gerado" : "Sequência Falhou", q.tip);
+        }
+
+        function checkBug(i) {
+            const q = exercises[currentMod].questions[currentQue];
+            const isOk = (i === q.bugIndex);
+            feedback(isOk, isOk ? "Bug Corrigido" : "Análise Errada", q.explanation);
+        }
+
+        function showSim(comp) {
+            feedback(true, "Chamada Logada", `Complete falando: "... ${comp}"`);
+        }
+
+        function unlockSpeak() {
+            document.getElementById('speak-box').classList.remove('hidden');
+            document.getElementById('speak-unlock').classList.add('hidden');
+            document.getElementById('speak-next').classList.remove('hidden');
+        }
+
+        function feedback(isOk, title, msg) {
+            globalStats.total++;
+            if (isOk) { globalStats.ok++; xp += 100; }
+            
+            document.getElementById('feedback-icon').innerHTML = isOk ? 
+                '<i class="fa-solid fa-check-circle text-emerald-500"></i>' : 
+                '<i class="fa-solid fa-times-circle text-red-600"></i>';
+            document.getElementById('feedback-title').innerText = title;
+            document.getElementById('feedback-title').className = `text-4xl font-black mb-4 uppercase ${isOk ? 'text-emerald-500' : 'text-red-600'}`;
+            document.getElementById('feedback-msg').innerText = msg;
+            document.getElementById('feedback-modal').classList.remove('hidden');
+            document.getElementById('score-display').innerText = xp.toString().padStart(4, '0');
+        }
+
+        function nextQuestion() {
+            document.getElementById('feedback-modal').classList.add('hidden');
+            currentQue++;
+            if (currentQue >= 5) {
+                if (currentMod === 4) showFinal();
+                else exitModule();
+            } else render();
+        }
+
+        function showFinal() {
+            document.getElementById('exercise-overlay').classList.add('hidden');
+            document.getElementById('summary-modal').classList.remove('hidden');
+            const acc = Math.round((globalStats.ok / globalStats.total) * 100);
+            document.getElementById('summary-accuracy').innerText = acc + '%';
+            document.getElementById('summary-total').innerText = `${globalStats.ok}/25`;
+            document.getElementById('summary-xp').innerText = xp;
+            document.getElementById('progress-bar').style.width = '100%';
+        }
+    </script>
+</body>
+</html>
